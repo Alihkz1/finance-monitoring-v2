@@ -1,22 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Page and surface colors from Cash Ziad. */
+  --background: #0b1025;
+  --foreground: #e6eaff;
+  --surface: #182139;
+  --surface-raised: #152139;
+  --surface-input: #080f255e;
+  --border: #b6c8ff1a;
+
+  /* Text hierarchy. */
+  --muted: #a5afcc;
+  --placeholder: #7885a6;
+
+  /* Actions and keyboard focus. */
+  --primary: #7f9ff3;
+  --primary-foreground: #111c3a;
+  --primary-hover: #9bb3ff;
+  --ring: #a1baff;
+
+  /* Financial states and summary accents. */
+  --income: #9cddc0;
+  --expense: #f2a6a0;
+  --warning: #eed09e;
+  --forecast: #d0baff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-input: var(--surface-input);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-placeholder: var(--placeholder);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-ring: var(--ring);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-forecast: var(--forecast);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
