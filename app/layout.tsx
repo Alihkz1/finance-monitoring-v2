@@ -3,6 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./navigation.css";
 import "./dashboard.css";
+import "./storage.css";
+import "./records.css";
+import "./form-controls.css";
+import { FinanceProvider } from "@/components/storage/finance-provider";
 import { DesktopHeader } from "@/components/navigation/desktop-header";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
 import { NightBackground } from "@/components/background/night-background";
@@ -30,9 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="relative isolate min-h-full flex flex-col">
         <NightBackground />
+        <FinanceProvider>
         <DesktopHeader />
         {children}
         <MobileNavigation />
+        </FinanceProvider>
       </body>
     </html>
   );

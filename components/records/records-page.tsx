@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import { createPortal } from "react-dom";
+import { useFinance } from "@/components/storage/finance-provider";
+import type { FinancialRecord, Loan } from "@/lib/storage/finance-data";
+import type { RecordKind } from "@/lib/finance/record-actions";
+import { BaselineForm } from "./baseline-form";
+import { ExpenseForm } from "./expense-form";
+import { LoanForm } from "./loan-form";
+import { IncomeForm } from "./income-form";
+import { RecordList } from "./record-list";
+
+export type Notify = (message: string, failed?: boolean) => void;
+function RecordsContent() {
+  const [message, setMessage] = useState<{ text: string; failed: boolean } | null>(null);
+  const [editing, setEditing] = useState<Partial<Record<RecordKind, FinancialRecord | Loan>>>({});
+  const [baselineKey, setBaselineKey] = useState(0);
+  const notify: Notify = (text, failed = false) => setMessage({ text, failed });
+  function clear(kind: RecordKind) { setEditing(current => ({ ...current, [kind]: undefined })); }
+  return <>
+    <div className="records-forms">
+      <BaselineForm key={baselineKey} notify={(text, failed) => { notify(text, failed); if (!failed) setBaselineKey(k => k + 1); }} />
+      <ExpenseForm key={editing.expenses?.id || "new-expense"} notify={notify} edit={editing.expenses} onSaved={() => clear("expenses")} />
+      <LoanForm key={editing.loans?.id || "new-loan"} notify={notify} edit={editing.loans} onSaved={() => clear("loans")} />
+      <IncomeForm key={editing.incomes?.id || "new-income"} notify={notify} edit={editing.incomes} onSaved={() => clear("incomes")} />
+    </div>
+    <div className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} notify={notify} onEdit={record => {
+      setEditing(current => ({ ...current, [kind]: record }));
+      document.querySelector(".records-forms")?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }} />)}</div>
+    {message && createPortal(<div className={`storage-notice ${message.failed ? "is-error" : ""}`} role={message.failed ? "alert" : "status"}>
+      {message.text}<button type="button" aria-label="بستن پیام" onClick={() => setMessage(null)}>×</button>
+    </div>, document.body)}
+  </>;
+}
+export function RecordsPage() {
+  const { ready, data, resetVersion } = useFinance();
+  return <main className="records-page" aria-label="رویداد ها">
+    <div className="records-page-heading"><p>ثبت و مدیریت اطلاعات</p><h1>رویداد ها</h1></div>
+    {!ready ? <p role="status">در حال بارگذاری اطلاعات…</p> : data ? <RecordsContent key={resetVersion} /> : <p>برای ادامه، اطلاعات را از منوی بیشتر بازیابی کنید.</p>}
+  </main>;
+}

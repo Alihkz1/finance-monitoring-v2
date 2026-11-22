@@ -1,0 +1,3 @@
+.storage-notice { position:fixed; z-index:150; top:90px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); padding:14px 18px; border:1px solid var(--border); border-radius:14px; background:var(--surface); color:var(--foreground); box-shadow:0 12px 36px #0006; font-size:14px; line-height:1.9; }
+.storage-notice.is-error { border-color:var(--expense); }
+.storage-notice button { margin-inline-start:16px; cursor:pointer; color:var(--muted); }

@@ -1,0 +1,43 @@
+/* Global forms and records styles, scoped to the records page. */
+.records-page { width:100%; max-width:1520px; margin-inline:auto; padding:28px 32px; }
+.records-page-heading { margin-bottom:24px; }
+.records-page-heading p { color:var(--muted); font-size:13px; margin-bottom:6px; }
+.records-page-heading h1 { font-size:26px; font-weight:650; }
+.records-forms { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:28px; scroll-margin-top:100px; }
+.records-panel { min-width:0; padding:20px; border:1px solid var(--border); border-radius:20px; background:color-mix(in srgb,var(--surface) 92%,transparent); box-shadow:0 8px 30px #0002; }
+.records-form-panel { display:flex; flex-direction:column; min-height:510px; }
+.records-panel-title { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.records-panel h2 { font-size:17px; font-weight:650; }
+.records-step { color:var(--primary); background:var(--navigation-active); border-radius:10px; padding:5px 8px; font-size:12px; }
+.records-form-panel form { flex:1; display:flex; flex-direction:column; min-width:0; gap:0; }
+.records-page button { cursor:pointer; }
+.records-page button:focus-visible,.records-page summary:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.records-two-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.records-note { color:var(--muted); font-size:12px; line-height:1.9; margin:12px 0; }
+.records-form-actions { display:flex; gap:8px; padding-top:18px; margin-top:auto; flex-wrap:wrap; }
+.records-primary { min-height:46px; padding:8px 12px; border-radius:10px; background:linear-gradient(135deg,var(--primary-hover),var(--primary)); color:var(--primary-foreground); font-weight:650; font-size:14px; }
+.records-form-actions .records-primary { flex:1; }
+.records-form-panel form > .records-primary { margin-top:auto; }
+.records-quiet,.records-danger { padding:7px 10px; border:1px solid var(--border); border-radius:9px; color:var(--foreground); background:var(--navigation-active); font-size:12px; }
+.records-danger { color:var(--expense); background:color-mix(in srgb,var(--expense) 8%,transparent); }
+.records-lists { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:start; }
+.records-section-top,.records-item-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.records-section-top > span { color:var(--muted); font-size:13px; }
+.records-item { position:relative; margin-top:18px; padding:0 20px 16px 0; border-inline-start:1px solid var(--border); }
+.records-item::before { content:''; position:absolute; right:-5px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 4px var(--surface); }
+.records-list--incomes .records-item::before { background:var(--income); }
+.records-list--expenses .records-item::before { background:var(--expense); }
+.records-list--loans .records-item::before { background:var(--warning); }
+.records-item h3 { font-size:14px; overflow-wrap:anywhere; }
+.records-item-heading > span { font-size:14px; color:var(--primary); }
+.records-list--incomes .records-item-heading > span { color:var(--income); }
+.records-list--expenses .records-item-heading > span { color:var(--expense); }
+.records-list--loans .records-item-heading > span { color:var(--warning); }
+.records-item small { font-size:10px; }
+.records-item-actions { display:flex; gap:6px; flex-wrap:wrap; }
+.records-completed { color:var(--income); font-size:12px; margin-top:10px; }
+.records-installments { margin-top:14px; font-size:12px; }
+.records-installments summary { cursor:pointer; color:var(--muted); }
+.records-installments > div { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); }
+@media(max-width:1179px) { .records-forms { grid-template-columns:repeat(2,minmax(0,1fr)); } .records-form-panel { min-height:0; } .records-lists { grid-template-columns:1fr; } }
+@media(max-width:640px) { .records-page { padding:24px 16px; } .records-forms { grid-template-columns:1fr; } .records-form-panel { min-height:0; } .records-form-panel form > .records-primary { margin-top:18px; } }

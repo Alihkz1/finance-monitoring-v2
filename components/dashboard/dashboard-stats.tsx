@@ -1,6 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useFinance } from "@/components/storage/finance-provider";
+import Finance from "@/lib/finance/calculations";
+import { tehranToday, formatPersianDate } from "@/lib/formatters";
 import { formatDate } from "@/lib/formatters";
 import { CurrentBalanceCard } from "./current-balance-card";
 import { RemainingLoansCard } from "./remaining-loans-card";
@@ -17,7 +20,7 @@ export type DashboardSummary = {
   plannedIncomeCount: number;
 };
 
-// Empty state until the financial store is migrated; no sample balances.
+// Initial state before browser storage is loaded; no sample balances.
 const emptySummary: DashboardSummary = {
   currentBalance: 0,
   remainingLoansAmount: 0,
@@ -42,6 +45,19 @@ function subscribeToDate(onChange: () => void) {
 
 export function DashboardStats({ summary = emptySummary }: { summary?: DashboardSummary }) {
   const date = useSyncExternalStore(subscribeToDate, today, serverDate);
+  const { data, ready } = useFinance();
+  if (ready && data) {
+    const view = Finance.snapshot(data, tehranToday());
+    summary = {
+      currentBalance: view.actual,
+      remainingLoansAmount: view.unpaidAmount,
+      remainingLoansCount: view.unpaidCount,
+      forecastBalance: view.final?.balance ?? null,
+      forecastDate: view.final ? formatPersianDate(view.final.date) : undefined,
+      plannedIncomeAmount: view.pendingAmount,
+      plannedIncomeCount: view.pendingCount,
+    };
+  }
   return (
     <section className="dashboard-stats" aria-label="خلاصه مالی">
       <CurrentBalanceCard amount={summary.currentBalance} date={date} />
