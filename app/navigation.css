@@ -1,0 +1,68 @@
+/* Shared global navigation styles; colors come from the application theme. */
+:root {
+  --navigation-glass: color-mix(in srgb, var(--surface) 94%, var(--primary));
+  --mobile-navigation-height: 62px;
+  --navigation-border: color-mix(in srgb, var(--primary) 22%, transparent);
+  --navigation-active: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.desktop-header, .mobile-navigation {
+  position: fixed;
+  z-index: 50;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 3%, transparent), transparent), var(--navigation-glass);
+  border: 1px solid var(--navigation-border);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+.desktop-header { inset: 0 0 auto; border-width: 0 0 1px; padding-top: env(safe-area-inset-top, 0px); }
+.desktop-navigation { display: flex; align-items: center; gap: 9px; max-width: 1520px; margin-inline: auto; padding: 14px 32px; }
+.navigation-link {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  min-height: 45px; padding: 9px 14px; border: 1px solid transparent; border-radius: 13px;
+  color: var(--muted); background: transparent; text-decoration: none;
+  font-size: 13px; line-height: 1.8; cursor: pointer;
+}
+.navigation-link:hover { color: var(--foreground); background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.navigation-link[aria-current="page"], .navigation-more[open] > summary { color: var(--foreground); background: var(--navigation-active); border-color: var(--navigation-border); }
+.navigation-link:focus-visible, .navigation-more-panel button:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.navigation-icon { width: 25px; height: 25px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.navigation-more { position: relative; }
+.navigation-more summary { list-style: none; }
+.navigation-more summary::-webkit-details-marker { display: none; }
+.navigation-more-panel {
+  position: absolute; top: calc(100% + 10px); left: 0; width: 220px; max-width: calc(100vw - 24px);
+  padding: 7px; border: 1px solid var(--navigation-border); border-radius: 16px;
+  background: var(--surface); box-shadow: 0 16px 50px #0007;
+}
+.navigation-more-panel button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 12px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--foreground);
+  font: inherit; font-size: 13px; text-align: right;
+}
+.navigation-more-panel button:disabled { opacity: .45; cursor: not-allowed; }
+.navigation-more-panel .navigation-delete { color: var(--expense); }
+.mobile-navigation { display: none; }
+@media (min-width: 701px) {
+  body { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .desktop-navigation { padding: 12px 20px; gap: 5px; }
+  .navigation-link { padding: 8px 10px; font-size: 12px; }
+}
+@media (max-width: 700px) {
+  body { padding-bottom: calc(var(--mobile-navigation-height) + 30px + env(safe-area-inset-bottom, 0px)); }
+  .desktop-header { display: none; }
+  .mobile-navigation {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 46px; gap: 2px;
+    box-sizing: border-box; height: var(--mobile-navigation-height); min-height: var(--mobile-navigation-height); max-height: var(--mobile-navigation-height);
+    left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px)); max-width: 520px;
+    margin-inline: auto; padding: 7px; border-radius: 27px; box-shadow: 0 12px 42px #02061780;
+  }
+  .mobile-navigation .navigation-more { height: 46px; min-height: 0; }
+  .mobile-navigation .navigation-link { height: 46px; box-sizing: border-box; justify-content: center; min-width: 0; min-height: 46px; padding: 9px 2px; border-radius: 18px; }
+  .mobile-navigation .navigation-icon { width: 24px; height: 24px; }
+  .mobile-navigation .navigation-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mobile-navigation .navigation-more-panel { top: auto; bottom: calc(100% + 12px); left: -7px; }
+  .mobile-navigation .navigation-link[href="/"] { background: var(--navigation-active); }
+}

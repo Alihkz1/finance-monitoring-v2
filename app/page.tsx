@@ -1,3 +1,9 @@
+import { DashboardStats } from "@/components/dashboard/dashboard-stats";
+
 export default function Home() {
-  return <main className="flex-1" aria-label="Finance monitoring" />;
+  return (
+    <main className="dashboard-page" aria-label="داشبورد">
+      <DashboardStats />
+    </main>
+  );
 }

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./navigation.css";
+import "./dashboard.css";
+import { DesktopHeader } from "@/components/navigation/desktop-header";
+import { MobileNavigation } from "@/components/navigation/mobile-navigation";
 import { NightBackground } from "@/components/background/night-background";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const vazirmatn = localFont({
+  src: "./fonts/Vazirmatn.woff2",
+  variable: "--font-vazirmatn",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  fallback: ["Tahoma", "Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -21,12 +24,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="fa"
+      dir="rtl"
+      className={`${vazirmatn.variable} ${vazirmatn.className} h-full antialiased`}
     >
       <body className="relative isolate min-h-full flex flex-col">
         <NightBackground />
+        <DesktopHeader />
         {children}
+        <MobileNavigation />
       </body>
     </html>
   );
