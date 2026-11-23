@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { tehranToday } from "@/lib/formatters";
+import type { PersianDate } from "@/lib/storage/finance-data";
 import { createPortal } from "react-dom";
 import { useFinance } from "@/components/storage/finance-provider";
 import type { FinancialRecord, Loan } from "@/lib/storage/finance-data";
@@ -12,7 +14,17 @@ import { IncomeForm } from "./income-form";
 import { RecordList } from "./record-list";
 
 export type Notify = (message: string, failed?: boolean) => void;
+function subscribeToday(update: () => void) {
+  const timer = window.setInterval(update, 1000);
+  window.addEventListener("hashchange", update);
+  window.addEventListener("popstate", update);
+  return () => { clearInterval(timer); window.removeEventListener("hashchange", update); window.removeEventListener("popstate", update); };
+}
+const todaySnapshot = () => window.location.hash === "#records-lists" ? tehranToday().join("-") : "";
+const serverSnapshot = () => "";
 function RecordsContent() {
+  const todayKey = useSyncExternalStore(subscribeToday, todaySnapshot, serverSnapshot);
+  const highlightDate = todayKey ? todayKey.split("-").map(Number) as PersianDate : undefined;
   useEffect(() => {
     let cancelled = false;
     let frame = 0;
@@ -39,7 +51,7 @@ function RecordsContent() {
       <LoanForm key={`${editing.loans?.id || "new-loan"}-${editSessions.loans || 0}`} notify={notify} edit={editing.loans} onSaved={() => clear("loans")} />
       <IncomeForm key={`${editing.incomes?.id || "new-income"}-${editSessions.incomes || 0}`} notify={notify} edit={editing.incomes} onSaved={() => clear("incomes")} />
     </div>
-    <div id="records-lists" className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} notify={notify} onEdit={record => {
+    <div id="records-lists" className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} highlightDate={highlightDate} notify={notify} onEdit={record => {
       setEditing(current => ({ ...current, [kind]: record }));
       setEditSessions(current => ({ ...current, [kind]: (current[kind] || 0) + 1 }));
       requestAnimationFrame(() => {

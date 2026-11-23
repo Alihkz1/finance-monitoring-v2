@@ -48,3 +48,9 @@
 
 #records-lists { scroll-margin-top:94px; }
 @media(max-width:700px) { #records-lists { scroll-margin-top:16px; } }
+
+/* Reminder navigation highlights only unpaid/unreceived events due today. */
+.records-item--today { padding:14px 20px 16px 12px; border-radius:12px; background:color-mix(in srgb,var(--primary) 10%,var(--surface)); outline:1px solid color-mix(in srgb,var(--primary) 45%,var(--border)); }
+.records-today-badge { display:table; margin:0 0 10px; padding:4px 9px; border:1px solid var(--primary); border-radius:8px; color:var(--foreground); background:var(--navigation-active); font-size:12px; font-weight:650; line-height:1.8; }
+.records-installments > .records-installment--today { padding:10px; border-radius:10px; border:1px solid var(--primary); background:var(--navigation-active); }
+.records-installment--today .records-quiet,.records-item--today > .records-item-actions .records-quiet:last-child { border-color:var(--primary); }
