@@ -25,8 +25,8 @@ export function LandingFeatures() {
 
                 <article className="feature"><span className="feature-label">۰۴ / نمای امروز</span>
                     <h3>آنچه داری، کنار آنچه خواهی داشت.</h3>
-                    <p>موجودی امروز همان ماندهٔ تایم‌لاین تا پایان امروز است؛ رویدادهای برنامه‌ریزی‌شده تا امروز هم در آن لحاظ می‌شوند.</p>
-                    <div className="feature-detail blue">ماندهٔ امروز و آینده، با یک محاسبه.</div>
+                    <p>موجودی امروز بر اساس دریافت‌ها و پرداخت‌های تأییدشده محاسبه می‌شود. تایم‌لاین، رویدادهای برنامه‌ریزی‌شده را هم در نظر می‌گیرد.</p>
+                    <div className="feature-detail blue">موجودی واقعی امروز؛ پیش‌بینی فردا.</div>
                 </article>
 
                 <article className="feature"><span className="feature-label">۰۶ / مدیریت اطلاعات</span>

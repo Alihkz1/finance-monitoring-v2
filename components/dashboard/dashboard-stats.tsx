@@ -51,7 +51,7 @@ export function DashboardStats({ summary = emptySummary }: { summary?: Dashboard
   if (ready && data) {
     const view = Finance.snapshot(data, tehranToday());
     summary = {
-      currentBalance: view.todayBalance,
+      currentBalance: view.actual,
       remainingLoansAmount: view.unpaidAmount,
       remainingLoansCount: view.unpaidCount,
       forecastBalance: view.final?.balance ?? null,

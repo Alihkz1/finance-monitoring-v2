@@ -1,0 +1,8 @@
+.today-events-reminder { position:fixed; z-index:45; right:max(24px,calc((100vw - 1920px)/2 + 24px)); bottom:24px; display:inline-flex; align-items:center; gap:9px; min-height:44px; max-width:calc(100vw - 32px); padding:10px 15px; border:1px solid #ffffff30; border-radius:14px; background:#ad263c; color:#ffffff; box-shadow:0 8px 24px var(--shadow-float); text-decoration:none; font-size:13px; font-weight:600; }
+.today-events-reminder svg { width:21px; height:21px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.today-events-count { display:grid; place-items:center; min-width:23px; height:23px; padding-inline:5px; border-radius:7px; background:#ffffff22; }
+.today-events-reminder:focus-visible { outline:3px solid var(--ring); outline-offset:3px; }
+@media(max-width:700px) {
+ .today-events-reminder { right:max(16px,env(safe-area-inset-right,0px)); bottom:calc(var(--mobile-navigation-height,62px) + 24px + env(safe-area-inset-bottom,0px)); }
+ .app-shell:has(.today-events-reminder) { padding-bottom:calc(var(--mobile-navigation-height,62px) + 94px + env(safe-area-inset-bottom,0px)); }
+}
