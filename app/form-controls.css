@@ -1,15 +1,15 @@
 /* Global reusable controls. Keep all form primitives styled here. */
-.form-label,.form-label { display:block; color:var(--foreground); font-size:13px; margin:12px 0 6px; }
+.form-label { display:block; color:var(--foreground); font-size:13px; margin:12px 0 6px; }
 .form-label em { font-style:normal; color:var(--muted); font-size:11px; }
-.form-input { width:100%; min-width:0; height:44px; border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:var(--surface-input); color:var(--foreground); font-size:16px; }
+.form-input { width:100%; min-width:0; height:44px; border:1px solid var(--control-border); border-radius:10px; padding:10px 12px; background:var(--surface-input); color:var(--foreground); font-size:16px; }
 .form-input::placeholder { color:var(--placeholder); font-size:13px; }
 .form-input:focus { outline:2px solid var(--ring); outline-offset:1px; }
 .form-date-picker { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr); gap:6px; }
 .form-select { position:relative; min-width:0; }
-.form-select summary { list-style:none; border:1px solid var(--border); border-radius:10px; padding:11px 6px; font-size:14px; background:var(--surface-input); cursor:pointer; white-space:nowrap; }
+.form-select summary { list-style:none; border:1px solid var(--control-border); border-radius:10px; padding:11px 6px; font-size:14px; background:var(--surface-input); cursor:pointer; white-space:nowrap; }
 .form-select summary::-webkit-details-marker { display:none; }
 .form-select summary::after { content:'⌄'; float:left; margin-inline-start:4px; color:var(--muted); }
-.form-select-options { position:absolute; inset:calc(100% + 5px) 0 auto; z-index:20; max-height:200px; overflow-y:auto; overscroll-behavior:contain; padding:4px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 10px 24px #0006; }
+.form-select-options { position:absolute; inset:calc(100% + 5px) 0 auto; z-index:20; max-height:200px; overflow-y:auto; overscroll-behavior:contain; padding:4px; background:var(--surface); border:1px solid var(--control-border); border-radius:10px; box-shadow:0 10px 24px var(--shadow-float); }
 .form-select-options button { display:block; width:100%; padding:8px 2px; border-radius:6px; font-size:14px; }
 .form-select-options button:hover,.form-select-options button[aria-pressed=true] { background:var(--navigation-active); color:var(--primary); }
 .form-input:disabled, .form-select summary[aria-disabled=true] { opacity:.5; cursor:not-allowed; }

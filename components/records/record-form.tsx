@@ -23,7 +23,7 @@ export function RecordForm({ kind, notify, edit, onSaved }: RecordFormProps & { 
   const [amount, setAmount] = useState(edit ? formatNumber(edit.amount) : "");
   const [months, setMonths] = useState(edit && "months" in edit ? formatInteger(edit.months) : "");
   const [date, setDate] = useState<PersianDate>(edit?.date || tehranToday());
-  return <FormPanel step={config.step} title={edit ? `ویرایش ${config.title}` : config.title}>
+  return <FormPanel id={`record-form-${kind}`} step={config.step} title={edit ? `ویرایش ${config.title}` : config.title}>
     <form noValidate onSubmit={event => {
       event.preventDefault();
       try {
@@ -46,6 +46,7 @@ export function RecordForm({ kind, notify, edit, onSaved }: RecordFormProps & { 
       <PersianDatePicker label={config.date} value={date} onChange={setDate} />
       {kind === "loans" && <p className="records-note">هر ماه یک قسط؛ تعداد ماه‌ها شامل اولین قسط است. روزهای ناموجود به آخرین روز ماه منتقل می‌شوند.</p>}
       {kind === "incomes" && <p className="records-note">این مبلغ فقط پس از تأیید دریافت در موجودی امروز لحاظ می‌شود.</p>}
+      {edit && <p className="records-note">{kind === "loans" && "paid" in edit && Object.keys(edit.paid || {}).length ? "ویرایش مبلغ بر اقساط تأییدشده هم اثر دارد. شمارهٔ قسط‌های تأییدشده حفظ می‌شود." : "تاریخ واقعی تراکنش تأییدشده با ویرایش سررسید تغییر نمی‌کند."}</p>}
       <div className="records-form-actions"><button type="submit" className="records-primary">{edit ? "ذخیره تغییرات" : config.action}</button>
         {edit && <button type="button" className="records-quiet" onClick={onSaved}>لغو ویرایش</button>}
       </div>

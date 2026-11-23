@@ -15,19 +15,24 @@ export type Notify = (message: string, failed?: boolean) => void;
 function RecordsContent() {
   const [message, setMessage] = useState<{ text: string; failed: boolean } | null>(null);
   const [editing, setEditing] = useState<Partial<Record<RecordKind, FinancialRecord | Loan>>>({});
+  const [editSessions, setEditSessions] = useState<Partial<Record<RecordKind, number>>>({});
   const [baselineKey, setBaselineKey] = useState(0);
   const notify: Notify = (text, failed = false) => setMessage({ text, failed });
   function clear(kind: RecordKind) { setEditing(current => ({ ...current, [kind]: undefined })); }
   return <>
     <div className="records-forms">
       <BaselineForm key={baselineKey} notify={(text, failed) => { notify(text, failed); if (!failed) setBaselineKey(k => k + 1); }} />
-      <ExpenseForm key={editing.expenses?.id || "new-expense"} notify={notify} edit={editing.expenses} onSaved={() => clear("expenses")} />
-      <LoanForm key={editing.loans?.id || "new-loan"} notify={notify} edit={editing.loans} onSaved={() => clear("loans")} />
-      <IncomeForm key={editing.incomes?.id || "new-income"} notify={notify} edit={editing.incomes} onSaved={() => clear("incomes")} />
+      <ExpenseForm key={`${editing.expenses?.id || "new-expense"}-${editSessions.expenses || 0}`} notify={notify} edit={editing.expenses} onSaved={() => clear("expenses")} />
+      <LoanForm key={`${editing.loans?.id || "new-loan"}-${editSessions.loans || 0}`} notify={notify} edit={editing.loans} onSaved={() => clear("loans")} />
+      <IncomeForm key={`${editing.incomes?.id || "new-income"}-${editSessions.incomes || 0}`} notify={notify} edit={editing.incomes} onSaved={() => clear("incomes")} />
     </div>
     <div className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} notify={notify} onEdit={record => {
       setEditing(current => ({ ...current, [kind]: record }));
-      document.querySelector(".records-forms")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      setEditSessions(current => ({ ...current, [kind]: (current[kind] || 0) + 1 }));
+      requestAnimationFrame(() => {
+        document.getElementById(`${kind}-title`)?.focus({ preventScroll: true });
+        document.getElementById(`record-form-${kind}`)?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      });
     }} />)}</div>
     {message && createPortal(<div className={`storage-notice ${message.failed ? "is-error" : ""}`} role={message.failed ? "alert" : "status"}>
       {message.text}<button type="button" aria-label="بستن پیام" onClick={() => setMessage(null)}>×</button>

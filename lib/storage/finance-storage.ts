@@ -2,6 +2,7 @@ import { emptyFinanceData, parseFinanceData, parseBackup, STORAGE_KEY, type Fina
 
 /** Browser storage adapter; isolated from React so writes and failure paths can be tested. */
 export class FinanceStorage {
+  private current: FinanceData | null = null;
   private version: string | null = null;
   private loaded = false;
   private blocked = false;
@@ -10,10 +11,12 @@ export class FinanceStorage {
   load(): FinanceData {
     try {
       const raw = this.getStorage().getItem(STORAGE_KEY);
+      if (this.loaded && !this.blocked && raw === this.version && this.current) return this.current;
       const data = raw === null ? emptyFinanceData() : parseFinanceData(JSON.parse(raw));
       this.version = raw;
       this.loaded = true;
       this.blocked = false;
+      this.current = data;
       return data;
     } catch {
       this.loaded = true;
@@ -25,15 +28,19 @@ export class FinanceStorage {
     if (!this.loaded || this.blocked) throw Error("ابتدا اطلاعات ذخیره‌شده را بازیابی کنید.");
     if (this.getStorage().getItem(STORAGE_KEY) !== this.version) throw Error("اطلاعات در صفحهٔ دیگری تغییر کرده است. صفحه را تازه کنید.");
   }
-  save(next: FinanceData, replace = false): FinanceData {
+  save(next: FinanceData, replace = false, expected?: FinanceData): FinanceData {
     if (!this.loaded) throw Error("اطلاعات هنوز بارگذاری نشده است.");
     const valid = parseFinanceData(next);
-    if (!replace) this.assertCurrent();
+    if (!replace) {
+      this.assertCurrent();
+      if (expected && expected !== this.current) throw Error("اطلاعات تغییر کرده است؛ دوباره تلاش کنید.");
+    }
     const raw = JSON.stringify(valid);
     try { this.getStorage().setItem(STORAGE_KEY, raw); }
     catch { throw Error("ذخیره انجام نشد؛ فضای مرورگر یا مجوز ذخیره‌سازی را بررسی کنید."); }
     this.version = raw;
     this.blocked = false;
+    this.current = valid;
     return valid;
   }
   backup(): string {
@@ -48,6 +55,7 @@ export class FinanceStorage {
     catch { throw Error("حذف اطلاعات انجام نشد؛ مجوز ذخیره‌سازی مرورگر را بررسی کنید."); }
     this.version = null;
     this.blocked = false;
-    return emptyFinanceData();
+    this.current = emptyFinanceData();
+    return this.current;
   }
 }

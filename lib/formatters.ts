@@ -46,16 +46,23 @@ export function backupFilename(now = new Date()): string {
 }
 const month = new Intl.DateTimeFormat("fa-IR", { calendar: "persian", timeZone: "UTC", month: "long" });
 const yearFormatter = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+const monthStarts = new Map<string, number>();
 export function formatPersianDate(date: readonly number[]): string {
   if (date.length !== 3 || !date.every(Number.isInteger) || date[0] < 1200 || date[0] > 1630 || date[1] < 1 || date[1] > 12 || date[2] < 1 || date[2] > 31) throw Error("Invalid Persian date");
   // Find a Gregorian day in this Persian month without parsing locale strings.
-  let day = Math.floor(Date.UTC(date[0] + 621, 2, 15) / 86400000);
-  while (true) {
+  const key = `${date[0]}-${date[1]}`;
+  let day = monthStarts.get(key) ?? Math.floor(Date.UTC(date[0] + 621, 2, 15) / 86400000);
+  while (!monthStarts.has(key)) {
     const p = persianDayParts(day);
-    if (p[0] === date[0] && p[1] === date[1]) break;
+    if (p[0] === date[0] && p[1] === date[1]) { monthStarts.set(key, day); break; }
     day++;
   }
+  if (persianDayParts(day + date[2] - 1)[1] !== date[1]) throw Error("Invalid Persian date");
   return `${formatNumber(date[2])} ${month.format(new Date(day * 86400000))} ${yearFormatter.format(date[0])}`;
 }
 
 export function formatInteger(value: number): string { return yearFormatter.format(value); }
+
+export function formatPersianMonth(date: readonly number[]): string {
+  return formatPersianDate([date[0], date[1], 1]).split(" ").slice(1).join(" ");
+}

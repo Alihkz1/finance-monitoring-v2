@@ -11,6 +11,6 @@ export function AmountInput({ id, value, onChange, placeholder = "مبلغ را 
       const raw = latinDigits(event.target.value).replace(/[,٬]/g, "");
       if (raw === "") onChange("");
       else if (/^\d+$/.test(raw) && Number.isSafeInteger(+raw)) onChange(formatNumber(+raw));
-      else onChange(event.target.value.replace(/[0-9]/g, n => "۰۱۲۳۴۵۶۷۸۹"[+n]));
+      else onChange(latinDigits(event.target.value).replace(/[0-9]/g, n => "۰۱۲۳۴۵۶۷۸۹"[+n]));
     }} />;
 }

@@ -1,5 +1,5 @@
 .background {
-    background: radial-gradient(ellipse at 80% 2%, #35407855, transparent 48%), radial-gradient(ellipse at 5% 65%, #41306935, transparent 45%), var(--background);
+    background: radial-gradient(ellipse at 80% 2%, var(--sky-glow), transparent 48%), radial-gradient(ellipse at 5% 65%, var(--sky-secondary), transparent 45%), var(--background);
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -21,7 +21,7 @@
 .moon {
     content: '';
     position: absolute;
-    top: 45px;
+    top: 95px;
     left: 8%;
     width: 106px;
     height: 106px;
@@ -56,7 +56,7 @@
 
 .moon-clouds {
     position: absolute;
-    top: 28px;
+    top: 78px;
     left: calc(8% - 50px);
     width: 235px;
     height: 155px;
@@ -134,7 +134,7 @@
 
 @media(max-width:700px) {
     .moon-clouds {
-        top: 20px;
+        top: 70px;
         left: -14px;
         width: 180px;
         height: 120px;
@@ -147,7 +147,7 @@
 .space-ufo { position:absolute; width:155px; left:6%; bottom:7%; opacity:.65; filter:drop-shadow(0 0 16px #a6e6e022); }
 @media (prefers-reduced-motion:no-preference) {
  .space-saturn { animation:planet-float 19s ease-in-out infinite alternate; }
- .space-ufo { animation:planet-float 8s -3s ease-in-out infinite alternate-reverse; }
+ .space-ufo { animation:planet-float 4s -1.5s ease-in-out infinite alternate-reverse; }
  @keyframes planet-float { from { translate:0 -7px; } to { translate:0 7px; } }
 }
 @media(max-width:700px) {
@@ -215,5 +215,12 @@
     }
 }
 @media (max-width:700px) {
-  .moon { width:76px; height:76px; top:30px; left:22px; }
+  .moon { width:76px; height:76px; top:80px; left:22px; }
 }
+
+:global(html[data-theme="light"]) .stars,
+:global(html[data-theme="light"]) .shooting-stars { opacity:0; }
+:global(html[data-theme="light"]) .moon { background:radial-gradient(circle at 35% 30%,#fff9d9,#ffd378); transform:none; filter:drop-shadow(0 0 25px #eeb74655); }
+:global(html[data-theme="light"]) .moon-cloud { background:linear-gradient(180deg,#ffffffed,#dae5f4db); }
+:global(html[data-theme="light"]) .space-saturn,
+:global(html[data-theme="light"]) .space-ufo { opacity:.3; }

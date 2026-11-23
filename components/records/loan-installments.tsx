@@ -1,0 +1,16 @@
+import { useState } from "react";
+import P from "@/lib/finance/planner";
+import { formatNumber, formatPersianDate } from "@/lib/formatters";
+import type { Loan } from "@/lib/storage/finance-data";
+export function LoanInstallments({ loan, onToggle }: { loan: Loan; onToggle: (index: number) => void }) {
+  const [open, setOpen] = useState(false);
+  return <details className="records-installments" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>اقساط: {formatNumber(Object.keys(loan.paid || {}).length)} پرداخت‌شده</summary>
+    {open && Array.from({ length: loan.months }, (_, i) => i + 1).map(index => <div key={index}>
+      <span>قسط {formatNumber(index)} · {formatPersianDate(P.month(loan.date, index - 1))}
+        {loan.paid?.[index] && <small className="records-completed"> · پرداخت‌شده در {formatPersianDate(loan.paid[index])}</small>}
+      </span>
+      <button type="button" className="records-quiet" aria-pressed={!!loan.paid?.[index]} onClick={() => onToggle(index)}>{loan.paid?.[index] ? "لغو پرداخت" : "پرداخت شد"}</button>
+    </div>)}
+  </details>;
+}

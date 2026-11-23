@@ -31,7 +31,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
       setReady(true);
     }
     load();
-    const onStorage = (event: StorageEvent) => { if (event.key === STORAGE_KEY || event.key === null) load(); };
+    const onStorage = (event: StorageEvent) => { if (event.key === STORAGE_KEY || event.key === null) { load(); if (event.newValue === null) setResetVersion(v => v + 1); } };
     window.addEventListener("storage", onStorage);
     window.addEventListener("focus", load);
     return () => {
@@ -57,7 +57,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <FinanceContext.Provider value={{ data, ready, resetVersion, error, save: next => apply(() => storage.save(next)), exportBackup,
+    <FinanceContext.Provider value={{ data, ready, resetVersion, error, save: next => apply(() => storage.save(next, false, data ?? undefined)), exportBackup,
       importBackup: text => { apply(() => storage.restore(text)); setResetVersion(v => v + 1); }, deleteAll: () => { apply(() => storage.deleteAll()); setResetVersion(v => v + 1); } }}>
       {children}
       {error && <div className="storage-notice is-error" role="alert">{error}</div>}

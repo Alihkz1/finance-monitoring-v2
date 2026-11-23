@@ -4,7 +4,7 @@
 .records-page-heading p { color:var(--muted); font-size:13px; margin-bottom:6px; }
 .records-page-heading h1 { font-size:26px; font-weight:650; }
 .records-forms { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:28px; scroll-margin-top:100px; }
-.records-panel { min-width:0; padding:20px; border:1px solid var(--border); border-radius:20px; background:color-mix(in srgb,var(--surface) 92%,transparent); box-shadow:0 8px 30px #0002; }
+.records-panel { min-width:0; padding:20px; border:1px solid var(--border); border-radius:20px; background:color-mix(in srgb,var(--surface) 92%,transparent); box-shadow:0 8px 30px var(--shadow-color); }
 .records-form-panel { display:flex; flex-direction:column; min-height:510px; }
 .records-panel-title { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
 .records-panel h2 { font-size:17px; font-weight:650; }
@@ -41,3 +41,7 @@
 .records-installments > div { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); }
 @media(max-width:1179px) { .records-forms { grid-template-columns:repeat(2,minmax(0,1fr)); } .records-form-panel { min-height:0; } .records-lists { grid-template-columns:1fr; } }
 @media(max-width:640px) { .records-page { padding:24px 16px; } .records-forms { grid-template-columns:1fr; } .records-form-panel { min-height:0; } .records-form-panel form > .records-primary { margin-top:18px; } }
+
+.records-installments small { display:block; }
+
+.records-form-panel { scroll-margin-top:100px; }

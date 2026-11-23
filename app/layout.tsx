@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import "./navigation.css";
-import "./dashboard.css";
-import "./storage.css";
-import "./records.css";
-import "./form-controls.css";
-import { FinanceProvider } from "@/components/storage/finance-provider";
-import { DesktopHeader } from "@/components/navigation/desktop-header";
-import { MobileNavigation } from "@/components/navigation/mobile-navigation";
-import { NightBackground } from "@/components/background/night-background";
+import "./theme.css";
+import { themeInitializationScript } from "@/lib/theme";
 
 const vazirmatn = localFont({
   src: "./fonts/Vazirmatn.woff2",
@@ -28,17 +21,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+      suppressHydrationWarning
       lang="fa"
       dir="rtl"
       className={`${vazirmatn.variable} ${vazirmatn.className} h-full antialiased`}
     >
+      <head><script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} /></head>
       <body className="relative isolate min-h-full flex flex-col">
-        <NightBackground />
-        <FinanceProvider>
-        <DesktopHeader />
         {children}
-        <MobileNavigation />
-        </FinanceProvider>
       </body>
     </html>
   );

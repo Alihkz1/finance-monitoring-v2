@@ -1,3 +1,4 @@
+.app-shell { display:flex; flex:1; flex-direction:column; width:100%; min-height:100dvh; }
 /* Shared global navigation styles; colors come from the application theme. */
 :root {
   --navigation-glass: color-mix(in srgb, var(--surface) 94%, var(--primary));
@@ -43,26 +44,38 @@
 .navigation-more-panel .navigation-delete { color: var(--expense); }
 .mobile-navigation { display: none; }
 @media (min-width: 701px) {
-  body { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
+  .app-shell { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
   .desktop-navigation { padding: 12px 20px; gap: 5px; }
   .navigation-link { padding: 8px 10px; font-size: 12px; }
 }
 @media (max-width: 700px) {
-  body { padding-bottom: calc(var(--mobile-navigation-height) + 30px + env(safe-area-inset-bottom, 0px)); }
+  .app-shell { padding-bottom: calc(var(--mobile-navigation-height) + 30px + env(safe-area-inset-bottom, 0px)); }
   .desktop-header { display: none; }
   .mobile-navigation {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 46px; gap: 2px;
     box-sizing: border-box; height: var(--mobile-navigation-height); min-height: var(--mobile-navigation-height); max-height: var(--mobile-navigation-height);
     left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
     bottom: max(12px, env(safe-area-inset-bottom, 0px)); max-width: 520px;
-    margin-inline: auto; padding: 7px; border-radius: 27px; box-shadow: 0 12px 42px #02061780;
+    margin-inline: auto; padding: 7px; border-radius: 27px; box-shadow: 0 12px 42px var(--shadow-modal);
   }
   .mobile-navigation .navigation-more { height: 46px; min-height: 0; }
   .mobile-navigation .navigation-link { height: 46px; box-sizing: border-box; justify-content: center; min-width: 0; min-height: 46px; padding: 9px 2px; border-radius: 18px; }
   .mobile-navigation .navigation-icon { width: 24px; height: 24px; }
   .mobile-navigation .navigation-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mobile-navigation .navigation-more-panel { top: auto; bottom: calc(100% + 12px); left: -7px; }
-  .mobile-navigation .navigation-link[href="/"] { background: var(--navigation-active); }
+  .mobile-navigation .navigation-link[href="/"] { color: var(--foreground); }
 }
+
+/* Match the original app's centered canvas on ultrawide displays. */
+@media(min-width:1921px) {
+  .app-shell { max-width:1920px; margin-inline:auto; }
+  .desktop-header { left:calc((100% - 1920px)/2); right:calc((100% - 1920px)/2); }
+  .app-shell::before,.app-shell::after { content:''; position:fixed; top:0; bottom:0; width:calc((100% - 1920px)/2); background:var(--background); z-index:100; pointer-events:none; }
+  .app-shell::before { left:0; }
+  .app-shell::after { right:0; }
+}
+
+.desktop-navigation .navigation-more > summary { min-width:100px; justify-content:center; padding:9px 18px; font-size:14px; }
+.desktop-navigation .navigation-more > summary .navigation-icon { width:28px; height:28px; stroke-width:3.5; }

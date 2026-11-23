@@ -46,6 +46,8 @@ function subscribeToDate(onChange: () => void) {
 export function DashboardStats({ summary = emptySummary }: { summary?: DashboardSummary }) {
   const date = useSyncExternalStore(subscribeToDate, today, serverDate);
   const { data, ready } = useFinance();
+  if (!ready || !date) return <p role="status">در حال بارگذاری اطلاعات…</p>;
+  if (!data) return <p role="status">اطلاعات مالی در دسترس نیست؛ از منوی بیشتر بازیابی کنید.</p>;
   if (ready && data) {
     const view = Finance.snapshot(data, tehranToday());
     summary = {
@@ -60,7 +62,7 @@ export function DashboardStats({ summary = emptySummary }: { summary?: Dashboard
   }
   return (
     <section className="dashboard-stats" aria-label="خلاصه مالی">
-      <CurrentBalanceCard amount={summary.currentBalance} date={date} />
+      <CurrentBalanceCard amount={summary.currentBalance} date={date} description={summary.currentBalance === null ? "تاریخ مبنا هنوز نرسیده است" : undefined} />
       <RemainingLoansCard amount={summary.remainingLoansAmount} count={summary.remainingLoansCount} />
       <ForecastBalanceCard amount={summary.forecastBalance} date={summary.forecastDate} />
       <PlannedIncomeCard amount={summary.plannedIncomeAmount} count={summary.plannedIncomeCount} />

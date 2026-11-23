@@ -5,18 +5,18 @@
 }
 .dashboard-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .dashboard-stat {
-  --stat-rgb: 142, 174, 255; --stat-accent: #abc5ff;
+  --stat-rgb: var(--stat-blue-rgb); --stat-accent: var(--balance-accent);
   position: relative; display: flex; flex-direction: column; justify-content: space-between;
   gap: 24px; min-width: 0; min-height: 228px; padding: 28px; overflow: hidden;
   border: 1px solid rgba(var(--stat-rgb), .24); border-radius: 24px;
   background: radial-gradient(ellipse at 0 100%, rgba(var(--stat-rgb), .12), transparent 68%), color-mix(in srgb, var(--surface-raised) 93%, transparent);
-  box-shadow: 0 12px 32px #02061724, inset 0 1px 0 #ffffff09;
+  box-shadow: 0 12px 32px var(--shadow-color), inset 0 1px 0 #ffffff09;
 }
 .dashboard-stat::after { content: ''; position: absolute; width: 170px; height: 170px; left: -90px; bottom: -105px; border: 1px solid rgba(var(--stat-rgb), .2); border-radius: 50%; box-shadow: 0 0 0 22px rgba(var(--stat-rgb), .025), 0 0 0 44px rgba(var(--stat-rgb), .018); pointer-events: none; }
-.dashboard-stat--balance { background: radial-gradient(ellipse at 0 100%, #739bff24, transparent 68%), #1c2e50ed; border-color: #a5c0ff45; }
-.dashboard-stat--loans { --stat-rgb: 238, 199, 134; --stat-accent: var(--warning); }
-.dashboard-stat--forecast { --stat-rgb: 186, 164, 239; --stat-accent: var(--forecast); }
-.dashboard-stat--income { --stat-rgb: 139, 218, 184; --stat-accent: #a6e8ca; background: radial-gradient(ellipse at 0 100%, #86d9b51a, transparent 68%), #15312ded; border-color: #8bdab83d; }
+.dashboard-stat--balance { background: radial-gradient(ellipse at 0 100%, rgba(var(--stat-blue-rgb), .14), transparent 68%), var(--balance-surface); border-color: rgba(var(--stat-blue-rgb), .27); }
+.dashboard-stat--loans { --stat-rgb: var(--stat-gold-rgb); --stat-accent: var(--warning); }
+.dashboard-stat--forecast { --stat-rgb: var(--stat-purple-rgb); --stat-accent: var(--forecast); }
+.dashboard-stat--income { --stat-rgb: var(--stat-green-rgb); --stat-accent: var(--income-accent); background: radial-gradient(ellipse at 0 100%, rgba(var(--stat-green-rgb), .1), transparent 68%), var(--stat-income-surface); border-color: rgba(var(--stat-green-rgb), .24); }
 .dashboard-stat-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--foreground); }
 .dashboard-stat-heading h2 { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 15px; font-weight: 400; line-height: 1.8; }
 .dashboard-stat-date { color: var(--muted); font-size: 12px; white-space: nowrap; }

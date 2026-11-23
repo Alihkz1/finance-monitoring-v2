@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigationItems } from "./navigation-items";
+import { navigationItems, desktopNavigationItems } from "./navigation-items";
 import { NavigationIcon } from "./navigation-icon";
 import { MoreNavigation } from "./more-navigation";
 
-export function NavigationLinks() {
+export function NavigationLinks({ desktop = false }: { desktop?: boolean }) {
   const pathname = usePathname();
 
   return (
     <>
-      {navigationItems.map(({ href, label, icon }) => (
+      {(desktop ? desktopNavigationItems : navigationItems).map(({ href, label, icon }) => (
         <Link key={href} href={href} className="navigation-link"
           aria-current={pathname === href ? "page" : undefined}
           aria-label={label} title={label}>
@@ -19,7 +19,7 @@ export function NavigationLinks() {
           <span className="navigation-label">{label}</span>
         </Link>
       ))}
-      <MoreNavigation />
+      <MoreNavigation key={pathname} />
     </>
   );
 }

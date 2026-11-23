@@ -4,3 +4,5 @@ export const navigationItems = [
   { href: "/", label: "داشبورد", icon: "m3 11 9-8 9 8M5 9v12h14V9M9 21v-7h6v7" },
   { href: "/spending", label: "خرج‌های انجام‌شده", icon: "M5 3h14v18l-3-2-4 2-4-2-3 2zM8 7h8M8 11h8M8 15h4" },
 ] as const;
+
+export const desktopNavigationItems = [navigationItems[2], navigationItems[1], navigationItems[0], navigationItems[3]];

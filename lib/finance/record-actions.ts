@@ -32,10 +32,12 @@ export function toggleCompleted(data: FinanceData, kind: RecordKind, id: string,
   if (kind === "loans") {
     const loan = record as Loan;
     if (!installment || installment < 1 || installment > loan.months) throw Error("شمارهٔ قسط معتبر نیست.");
+    if (!loan.paid?.[installment] && P.ordinal(tehranToday()) < P.ordinal(data.base)) throw Error("تاریخ امروز قبل از مبنای محاسبه است.");
     const paid = { ...loan.paid };
     if (paid[installment]) delete paid[installment]; else paid[installment] = tehranToday();
     return saveRecord(data, kind, { ...loan, paid });
   }
+  if (!(record as FinancialRecord).settledOn && P.ordinal(tehranToday()) < P.ordinal(data.base)) throw Error("تاریخ امروز قبل از مبنای محاسبه است.");
   const next = { ...record } as FinancialRecord;
   if (next.settledOn) delete next.settledOn; else next.settledOn = tehranToday();
   return saveRecord(data, kind, next);
