@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFinance } from "@/components/storage/finance-provider";
 import type { FinancialRecord, Loan } from "@/lib/storage/finance-data";
@@ -13,6 +13,19 @@ import { RecordList } from "./record-list";
 
 export type Notify = (message: string, failed?: boolean) => void;
 function RecordsContent() {
+  useEffect(() => {
+    let cancelled = false;
+    let frame = 0;
+    async function scrollToLists() {
+      if (window.location.hash !== "#records-lists") return;
+      try { await document.fonts.ready; } catch { /* Keep fallback font metrics. */ }
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => { if (!cancelled) document.getElementById("records-lists")?.scrollIntoView({ block: "start", behavior: "instant" }); });
+    }
+    void scrollToLists();
+    window.addEventListener("hashchange", scrollToLists);
+    return () => { cancelled = true; cancelAnimationFrame(frame); window.removeEventListener("hashchange", scrollToLists); };
+  }, []);
   const [message, setMessage] = useState<{ text: string; failed: boolean } | null>(null);
   const [editing, setEditing] = useState<Partial<Record<RecordKind, FinancialRecord | Loan>>>({});
   const [editSessions, setEditSessions] = useState<Partial<Record<RecordKind, number>>>({});
@@ -26,7 +39,7 @@ function RecordsContent() {
       <LoanForm key={`${editing.loans?.id || "new-loan"}-${editSessions.loans || 0}`} notify={notify} edit={editing.loans} onSaved={() => clear("loans")} />
       <IncomeForm key={`${editing.incomes?.id || "new-income"}-${editSessions.incomes || 0}`} notify={notify} edit={editing.incomes} onSaved={() => clear("incomes")} />
     </div>
-    <div className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} notify={notify} onEdit={record => {
+    <div id="records-lists" className="records-lists">{(["loans", "expenses", "incomes"] as const).map(kind => <RecordList key={kind} kind={kind} notify={notify} onEdit={record => {
       setEditing(current => ({ ...current, [kind]: record }));
       setEditSessions(current => ({ ...current, [kind]: (current[kind] || 0) + 1 }));
       requestAnimationFrame(() => {
