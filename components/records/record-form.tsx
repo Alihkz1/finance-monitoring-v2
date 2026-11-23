@@ -45,7 +45,7 @@ export function RecordForm({ kind, notify, edit, onSaved }: RecordFormProps & { 
       </div>
       <PersianDatePicker label={config.date} value={date} onChange={setDate} />
       {kind === "loans" && <p className="records-note">هر ماه یک قسط؛ تعداد ماه‌ها شامل اولین قسط است. روزهای ناموجود به آخرین روز ماه منتقل می‌شوند.</p>}
-      {kind === "incomes" && <p className="records-note">این مبلغ فقط پس از تأیید دریافت در موجودی امروز لحاظ می‌شود.</p>}
+      {kind === "incomes" && <p className="records-note">درآمد از تاریخ دریافت برنامه‌ریزی‌شده در مانده لحاظ می‌شود؛ با تأیید، تاریخ واقعی دریافت جایگزین می‌شود.</p>}
       {edit && <p className="records-note">{kind === "loans" && "paid" in edit && Object.keys(edit.paid || {}).length ? "ویرایش مبلغ بر اقساط تأییدشده هم اثر دارد. شمارهٔ قسط‌های تأییدشده حفظ می‌شود." : "تاریخ واقعی تراکنش تأییدشده با ویرایش سررسید تغییر نمی‌کند."}</p>}
       <div className="records-form-actions"><button type="submit" className="records-primary">{edit ? "ذخیره تغییرات" : config.action}</button>
         {edit && <button type="button" className="records-quiet" onClick={onSaved}>لغو ویرایش</button>}

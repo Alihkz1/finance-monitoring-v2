@@ -12,7 +12,7 @@ export function NavigationLinks({ desktop = false }: { desktop?: boolean }) {
   return (
     <>
       {(desktop ? desktopNavigationItems : navigationItems).map(({ href, label, icon }) => (
-        <Link key={href} href={href} className="navigation-link"
+        <Link key={href} href={href} scroll={href !== "/timeline"} className="navigation-link"
           aria-current={pathname === href ? "page" : undefined}
           aria-label={label} title={label}>
           <NavigationIcon path={icon} />
